@@ -1,0 +1,28 @@
+# AdPulse central configuration
+# Keeps paths and parameters separate from Python logic so experiments stay reproducible.
+
+project:
+  name: "AdPulse"
+  random_seed: 42
+
+data:
+  # Supported modes: "synthetic" (development/testing) or "criteo" (real-world dataset)
+  source_mode: "synthetic"
+  raw_criteo_path: "data/raw/train.txt"
+  synthetic_path: "data/synthetic/impressions_synthetic.csv"
+  sample_path: "data/sample/impressions_sample.csv"
+  processed_dir: "data/processed"
+  default_subset_rows: 100000
+
+models:
+  artifacts_dir: "models"
+  target_column: "click"
+
+database:
+  # Connection values are read from environment variables (see .env.example)
+  host_env: "DB_HOST"
+  port_env: "DB_PORT"
+  name_env: "DB_NAME"
+  user_env: "DB_USER"
+  password_env: "DB_PASSWORD"
+  schema: "public"
